@@ -20,7 +20,7 @@ These CPU checks use no CUDA worker, native library, real pool or model. They re
 
 ## Before any device use
 
-1. Resolve [rights and provenance](NOTICES.md), the missing authenticated [V4 parameter-set digest](MODEL.md) and the [dependency lock](OPERATIONS.md). The upstream vectors and model checksums are included. No model bank is included.
+1. Resolve [rights and provenance](NOTICES.md), confirm the [verified V4 work parameter](MODEL.md) and use the [hash-locked dependencies](OPERATIONS.md). The upstream vectors and model checksums are included. No model bank is included.
 2. Follow [installation and safeguards](OPERATIONS.md) only after operator authorization. The example fails closed. Each user supplies a valid public payout, anonymous worker label, numeric pool address and independently authenticated TLS leaf pin. Never enter private keys.
 3. Pass [offline acceptance](ACCEPTANCE.md) on an isolated spare. The service template runs parity only. Live testing requires separate approval.
 4. Review the [single-device measurements](RESULTS.md) and [release checklist](RELEASE.md).

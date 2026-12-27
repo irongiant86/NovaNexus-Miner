@@ -4,7 +4,7 @@
   "pool_host": "pool.invalid",
   "pool_port": 0,
   "certificate_sha256": "REPLACE_WITH_VERIFIED_LEAF_DER_SHA256",
-  "parameter_set": "REPLACE_WITH_VERIFIED_PARAMETER_DIGEST",
+  "parameter_set": "e849e3bfc83f8f8dd0f1fc1100879417718ba2bffb92af5cd649b61c720675a3",
   "model": "/choose/MODEL-V2.bank",
   "scratch": "/choose/private-scratch"
 }
