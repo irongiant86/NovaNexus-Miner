@@ -1,6 +1,6 @@
 # Offline acceptance on an isolated spare
 
-**Unrun. Requires separate operator approval.** Use only an equivalent idle Jetson Orin Nano 8 GB Super with the verified image, reviewed inputs and adequate cooling. Keep production untouched. Never point a test unit at a working installation, reuse a service name on an occupied board, change clocks, raise power limits or relax guards. Disconnect networking physically and retain PrivateNetwork and IPAddressDeny. Stop at any missing prerequisite.
+**Scoped native build and offline GPU screening passed on one board.** See [recorded evidence](RESULTS.md). The full negative-test and release gates remain open. Further testing requires separate operator approval. Use only an equivalent idle Jetson Orin Nano 8 GB Super with the verified image, reviewed inputs and adequate cooling. Keep production untouched. Never point a test unit at a working installation, reuse a service name on an occupied board, change clocks, raise power limits or relax guards. Disconnect networking physically and retain PrivateNetwork and IPAddressDeny. Stop at any missing prerequisite.
 
 ## Bound the work
 

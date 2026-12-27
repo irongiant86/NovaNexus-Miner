@@ -1,8 +1,8 @@
 # NovaNexus Miner · v0.1.0-alpha.1
 
-**Source preview. Publication, device use and binaries are blocked.** This is an ARM64 SM87 CUDA worker and Python controller for Common Foundry ForgeMatrix V4. Historical measurements cover one Jetson Orin Nano 8 GB Super. The current build, launcher, controller and service integration have no device acceptance result. No other hardware or software combination is claimed.
+**Offline-tested source preview. Public release and live use remain blocked.** This is an ARM64 SM87 CUDA worker and Python controller for Common Foundry ForgeMatrix V4. Historical measurements cover one Jetson Orin Nano 8 GB Super. The native build and isolated offline GPU comparison passed on that board. See [measurements and hardware evidence](RESULTS.md). Live pool acceptance and the remaining release gates are pending. No other hardware or software combination is claimed.
 
-The CTA worker evaluates eight nonces per batch. It keeps up to 4,480 MiB of weights resident and reads the balance from NVMe. The adaptive split depends on free memory. Expect sustained reads, heat, power use and risks of instability or lost payouts. Never run alongside another miner.
+The CTA worker evaluates eight nonces per batch. It keeps up to 4,480 MiB of weights resident and reads the balance from NVMe. The adaptive split depends on free memory. This alpha requires directly attached NVMe; SD-only and USB SSD operation are not validated or supported. Expect sustained reads, heat, power use and risks of instability or lost payouts. Never run alongside another miner.
 
 ## Review offline
 

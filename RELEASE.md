@@ -1,6 +1,6 @@
 # Publication checklist for v0.1.0-alpha.1
 
-Every unchecked item blocks release.
+Every unchecked item blocks release. Native build, isolated offline parity, varied outputs and cancellation passed on one board; see [hardware evidence](RESULTS.md). Remaining subchecks, rights approval, live credit, packaging and final publication authorization have not been completed.
 
 - [ ] Obtain rights approval, pinned upstream comparisons, applicable licenses and verified public protocol and model references. Lock all build and Python dependencies.
 - [ ] Use a new directory containing only the exact paths in FILES. Reject hidden extras, links, special files, generated configuration, logs, images, local metadata, secrets, addresses, identifiers and history. Review each link, name and text file. Verify SHA256SUMS against an independently trusted digest.
