@@ -4,6 +4,8 @@
 
 The CTA worker evaluates eight nonces per batch. It keeps up to 4,480 MiB of weights resident and reads the balance from NVMe. The adaptive split depends on free memory. This alpha requires directly attached NVMe; SD-only and USB SSD operation are not validated or supported. Expect sustained reads, heat, power use and risks of instability or lost payouts. Never run alongside another miner.
 
+Original NovaNexus contributions are licensed under [MIT](LICENSE). See [third-party attribution](NOTICES.md) for separate rights and remaining checks.
+
 ## Review offline
 
 From a clean source root, verify the SHA-256 of SHA256SUMS against an independently authenticated value. With CPython 3.10 and GNU tools, run

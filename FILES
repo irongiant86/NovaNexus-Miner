@@ -1,6 +1,7 @@
 .gitignore
 ACCEPTANCE.md
 FILES
+LICENSE
 MODEL.md
 NOTICES.md
 OPERATIONS.md
@@ -20,6 +21,7 @@ launch.py
 licenses/CUTLASS.txt
 licenses/CommonFoundry-MIT.txt
 licenses/CommonFoundry-third-party.md
+licenses/FreeForgeMiner-MIT.txt
 licenses/cuBLAS-OpenAI-GEMM-MIT.txt
 pins.py
 pool_protocol.py

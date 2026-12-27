@@ -1,6 +1,6 @@
-# Attribution and proposed terms
+# Attribution and licensing
 
-**Distribution blocked pending rights review.** MIT is proposed for original NovaNexus contributions once their authors and authorized rights holders confirm the grant. This proposal grants no rights over unidentified work. There is no project-wide license yet.
+**Distribution remains blocked pending remaining rights checks.** The authorized NovaNexus contributions are offered under the [MIT license](LICENSE). Third-party work retains its own copyrights and terms; this grant does not cover unidentified third-party material.
 
 ## Common Foundry
 
@@ -17,7 +17,7 @@ Source comparisons below refer to Common Foundry v1.0.30, commit `f187ffdc04a45f
 | pool_protocol.py and controller.py | `docs/mainnet-pool-protocol.md` and `crates/cmfd-node/src/pool.rs` lines 58–63, 645–662, 849–856, 1058–1103, 7423–7506, 7679–7764 and 7937–8030. Local v2 framing, pinned TLS, address-only hello, nonce origin, job handoff, results and cancellation |
 | reference.cu and candidate.cu | The Rust execution file lines 9–10 and 490–780 describe the centered matrix product, masks and cube. The local reference contains hybrid caching, packed panels, Fold24 and XPanels. [CTA patch](candidate.patch) adds cyclic tile ordering and paired K iterator offsets. No upstream CUDA source is present in the comparison set |
 
-Confirm the history and grants for both CUDA sources, tests, native validator, controller, consensus and pool modules, thermal monitor and packaging. Check any lineage through the upstream replay kernels, especially `tools/production-v4-prover/cuda/fused_limb_layer.cuh`, `wide_limb_layer.cuh` and `koala_four_limb_replay.cu` and the FreeForgeMiner commits identified in the preserved notices. The notices alone cannot resolve that lineage.
+Confirm the history and grants for both CUDA sources, tests, native validator, controller, consensus and pool modules, thermal monitor and packaging. Check any lineage through the upstream replay kernels, especially `tools/production-v4-prover/cuda/fused_limb_layer.cuh`, `wide_limb_layer.cuh` and `koala_four_limb_replay.cu` and the FreeForgeMiner commits identified in the preserved notices. Both cited FreeForgeMiner revisions contain the identical [MIT license](licenses/FreeForgeMiner-MIT.txt), preserved verbatim here. Its LICENSE-CommonFoundry reference corresponds to the preserved Common Foundry MIT license. The specific upstream license terms are verified; the complete local derivation chain remains to be reviewed.
 
 ## External dependencies
 
