@@ -1,0 +1,45 @@
+--- reference.cu
++++ candidate.cu
+@@ -108,6 +108,15 @@
+ #if CMFD_X_PANELS && !CMFD_FOLD24
+ #error "CMFD_X_PANELS requires Fold24 and all of its production checks"
+ #endif
++#ifndef CMFD_CTA_CYCLIC
++#define CMFD_CTA_CYCLIC 0
++#endif
++#if CMFD_CTA_CYCLIC != 0 && CMFD_CTA_CYCLIC != 1
++#error "CMFD_CTA_CYCLIC must be 0 or 1"
++#endif
++#if CMFD_CTA_CYCLIC && !CMFD_X_PANELS
++#error "CMFD_CTA_CYCLIC requires XPanels and its Fold24 checks"
++#endif
+ using Clock=std::chrono::steady_clock;
+ // Diagnose-watchdog: meldt alleen in welke fase de worker hangt. Geen retry,
+ // geen verlenging: de timeout van de Python-kant blijft ongewijzigd afgaan.
+@@ -596,9 +605,26 @@
+  auto& smem=*reinterpret_cast<FoldMma::SharedStorage*>(storage);
+  int tid=threadIdx.x,lane=tid&31;
+  int warp=__shfl_sync(0xffffffffu,tid>>5,0);
++#if CMFD_CTA_CYCLIC
++ static_assert(N/H==32 && N/K==64 && M==128 && Bytes==8192 && xpanel::stride==16384,
++               "cyclic order requires full 128-row and 64-column slabs with 64 K tiles");
++ // H is the row tile height here. launch_fold gives two column slabs per batch item.
++ const unsigned half_y=gridDim.y/2;
++ const unsigned t=blockIdx.x+32*blockIdx.y;
++ const unsigned g=t/8,i=t%8;
++ const int r0=H*(4*(g/half_y)+i%4);
++ const int c0=64*(2*(g%half_y)+i/4);
++ const int k0=(64-((24*g)&63))&63;
++#else
+  int r0=blockIdx.x*H,c0=blockIdx.y*64;
++#endif
+  FoldMma::IteratorA ia(params_a,weights,cutlass::MatrixCoord(N,N),tid,cutlass::MatrixCoord(r0,0));
+  FoldMma::IteratorB ib(x,tid,c0,cols);
++#if CMFD_CTA_CYCLIC
++ // Shift only the global iterators in K64 tiles, before the first priming copy.
++ ia.add_tile_offset({0,k0});
++ ib.add_tile_offset({k0,0});
++#endif
+  FoldMma mma(smem,tid,warp,lane);
+  Accum acc;
+  acc.clear();

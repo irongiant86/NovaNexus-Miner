@@ -1,0 +1,14 @@
+[Unit]
+Description=NVMe temperature and SMART guard
+PartOf=nn-miner.service
+StopWhenUnneeded=yes
+
+[Service]
+Type=exec
+ExecStartPre=/usr/bin/python3 -I -B @PREFIX@/thermal.py --cool
+ExecStart=/usr/bin/python3 -I -B -u @PREFIX@/thermal.py
+Restart=no
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes

@@ -1,0 +1,28 @@
+[Unit]
+Description=NovaNexus Miner offline parity
+BindsTo=nn-thermal.service
+After=nn-thermal.service
+RequiresMountsFor=@SCRATCH@ @MODEL@
+Conflicts=@CONFLICTS@
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=@ACCOUNT@
+Group=@GROUP@
+WorkingDirectory=@PREFIX@
+UMask=0077
+Environment=PATH=/usr/bin:/usr/sbin:/bin
+ExecStart=@PYTHON@ -I -B -u @PREFIX@/launch.py parity @CONFIG@
+PrivateNetwork=yes
+IPAddressDeny=any
+MemoryMax=5G
+MemorySwapMax=0
+LimitCORE=0
+NoNewPrivileges=yes
+TimeoutStartSec=180
+RuntimeMaxSec=600
+TimeoutStopSec=30
+KillMode=control-group
+Restart=no

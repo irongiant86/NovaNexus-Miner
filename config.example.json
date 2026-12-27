@@ -1,0 +1,10 @@
+{
+  "payout": "REPLACE_WITH_64_HEX_PUBLIC_PAYOUT",
+  "worker": "CHOOSE_A_WORKER_LABEL",
+  "pool_host": "pool.invalid",
+  "pool_port": 0,
+  "certificate_sha256": "REPLACE_WITH_VERIFIED_LEAF_DER_SHA256",
+  "parameter_set": "REPLACE_WITH_VERIFIED_PARAMETER_DIGEST",
+  "model": "/choose/MODEL-V2.bank",
+  "scratch": "/choose/private-scratch"
+}

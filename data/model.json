@@ -1,0 +1,36 @@
+{
+  "release": "v0.1.0-rc.1",
+  "model": {
+    "name": "MODEL-V2.bank",
+    "relative_path": "MODEL-V2.bank",
+    "roles": [
+      "node",
+      "miner",
+      "pool-miner"
+    ],
+    "bytes": 6442975416,
+    "sha256": "5f9b213c3bda51b74e4ebabb26607b67385d613aa8d99af915a48ab063e17d4e",
+    "parts": [
+      {
+        "name": "V4-MODEL-V2.bank.part01",
+        "bytes": 1610743854,
+        "sha256": "3af0fd15bf0377bab42f2c59d8337f4f82e87e32c5f8c4f27ebfc21681450254"
+      },
+      {
+        "name": "V4-MODEL-V2.bank.part02",
+        "bytes": 1610743854,
+        "sha256": "9d4f2547dc632c1c5f74ace84d26ca2ce38be50bea01ed93542fc5ab56aed6cf"
+      },
+      {
+        "name": "V4-MODEL-V2.bank.part03",
+        "bytes": 1610743854,
+        "sha256": "a1bf1ac3230a54006039b3ce2add912e4c6f94065afad322bbaebee15b089602"
+      },
+      {
+        "name": "V4-MODEL-V2.bank.part04",
+        "bytes": 1610743854,
+        "sha256": "5af1c6de16f5d48032aa9b37a5d48abd5d6c6e22b24935476faddb9af2cf7069"
+      }
+    ]
+  }
+}
