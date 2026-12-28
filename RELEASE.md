@@ -1,14 +1,23 @@
-# Publication checklist for v0.1.0-alpha.1
+# Release criteria for v0.9.0
 
-Every unchecked item blocks release. Native build, isolated offline parity, varied outputs and cancellation passed on one board; see [hardware evidence](RESULTS.md). MIT approval for original NovaNexus contributions is recorded; Common Foundry and FreeForgeMiner license texts are preserved. Remaining third-party rights checks, test subchecks, live credit, packaging and final publication authorization are pending.
+## Gate A: source-only development release
 
-- [ ] Obtain rights approval, pinned upstream comparisons, applicable licenses and verified public protocol and model references. Lock all build and Python dependencies.
-- [ ] Use a new directory containing only the exact paths in FILES. Reject hidden extras, links, special files, generated configuration, logs, images, local metadata, secrets, addresses, identifiers and history. Review each link, name and text file. Verify SHA256SUMS against an independently trusted digest.
-- [ ] Run a deterministic pattern scan and a private exact-identifier scan on all paths and contents. Run gitleaks in directory mode with redaction if available. Investigate every hit, including long digests. Never commit the private search inputs or raw results.
-- [ ] Repeat CPU tests, reproduce the native build on an isolated board, review library dependencies and file metadata, pass offline device parity, cancellation, varied inputs, resource and shutdown fault tests. Validate the public installer and removal on a clean target.
-- [ ] Confirm pin failure before hello, protocol identity, the unique payout flow and stale-share protections. Approve a bounded live acceptance test separately and verify credit before claiming support.
-- [ ] Create a separate staged `NovaNexus-Miner-v0.1.0-alpha.1-linux-arm64.tar.gz` only after validation. Use explicit runtime paths and notices, no model, CUDA libraries, account files or build debris. Inspect ELF strings, symbols, debug sections, run paths, tar paths, owners and timestamps. Normalize owners and timestamps, unpack into a fresh directory, rescan, retest those bytes and generate the tarball SHA-256 sidecar.
-- [ ] Review the final source and binary manifests independently. Only then create a fresh repository with a verified GitHub noreply commit identity, review staged names and contents, and obtain explicit publication authorization.
+The source preview is intended for expert inspection and independent reproduction, not routine live deployment. A real accepted share is not required for an honestly labeled source preview. No precompiled binaries, model bank, third-party runtime libraries, private configuration or raw logs are included.
+
+- Verify rights for the included source and retain all applicable license texts and attribution. Original NovaNexus MIT authorization and the known Common Foundry and FreeForgeMiner terms are recorded. Resolve any identified unattributed material before publication.
+- Verify pinned model, protocol, CUTLASS and Python dependency references.
+- Use only the exact paths in FILES. Reject unlisted files, hidden extras, symlinks, credentials, private paths, identifiers, raw logs, binaries and private history.
+- Repeat deterministic privacy scans, checksum and CPU tests. Review the entire proposed public commit history and verify the neutral GitHub commit identity before changing visibility.
+- Record the actual offline and short live evidence, with limitations prominently shown in README and RESULTS. Do not claim accepted real shares or payout credit.
+- Obtain explicit approval of the final public source contents and verify the separate recovery archive remains private.
+
+## Gate B: accepted live and binary release
+
+The following additional gates remain open. No release binary or production support claim may be made until they pass.
+
+- Complete remaining resource, storage, shutdown and protocol fault integration checks, including clean installation and removal on a suitable target.
+- Complete a separately approved bounded live test with a real accepted share, matching payout echo and independently verified credit. Do not relax thermal or memory safeguards to obtain a share.
+- Review binary redistribution rights, ELF metadata and actual dependencies. Stage a normalized binary archive from the accepted build only, rescan, unpack and retest its exact bytes. Obtain explicit approval before publication of those binary assets.
 
 ## Deterministic ARM64 staging after acceptance only
 
@@ -20,7 +29,7 @@ set -C
 umask 022
 export LC_ALL=C TZ=UTC
 unset TAR_OPTIONS GZIP
-name=NovaNexus-Miner-v0.1.0-alpha.1-linux-arm64
+name=NovaNexus-Miner-v0.9.0-linux-arm64
 mkdir "$name"
 stage="$PWD/$name"
 (

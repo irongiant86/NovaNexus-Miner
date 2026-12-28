@@ -27,6 +27,8 @@ The [harness](tests/accept_device.py) checks all eight official final and work d
 
 ## Negative tests and exit criteria
 
+The compiled validator, simulated output I/O failure and real loopback TLS pin refusal and synthetic exchange have passed in a scoped lab review. A short real-pool test also demonstrated actual SSD watchdog shutdown and recovery. These observations do not replace the remaining fault integration checks or credit verification.
+
 * With test fixtures, reject invalid lengths, noncanonical field words (including the modulus at first and last positions), wrong pins, malformed protocol, wrong payout, stale session and switched jobs. Exercise the compiled validator with null, truncated, oversized, all-zero, modulus-minus-one and invalid inputs. Use only a local isolated mock peer for integration tests. Require pin refusal before hello and no stale or duplicate submission.
 * In disposable lab fixtures inject wrong watchdog binding, stopped watchdog, wrong NVMe mapping, insufficient free-space readings, direct-I/O failure, SMART warnings, sensor loss, stale or hot readings and low-memory reports. Verify refusal or bounded cgroup shutdown, including SIGTERM during startup and active work. Never heat hardware, fill disks or exhaust memory deliberately. Use simulated readings or a separately reviewed fault harness. Do not weaken the tested production guards.
 * Confirm no live worker, sensor, watchdog, open scratch descriptors or network traffic remains. Check the original installation hashes and service state are unchanged. Retain only sanitized summaries and artifact hashes for review. A failed, skipped or unbounded check blocks binary acceptance. Passing this procedure gives no permission to mine or publish.

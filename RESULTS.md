@@ -17,7 +17,7 @@ Each median uses three timed batches. The split changed for A2, leaving the full
 | CTA | 2.9321 | 21.883 | 7.463 |
 | Reported change | +0.97% | −5.55% | −6.47% |
 
-Approximate energy per useful work unit divides sampled module power by useful throughput. The measured change fell below the original +2% performance threshold. No statistically established sustained speedup, measured L2 traffic reduction, wall-power measurement or profitability guarantee follows from these results. The new packaging has no measured performance yet.
+Approximate energy per useful work unit divides sampled module power by useful throughput. The measured change fell below the original +2% performance threshold. No statistically established sustained speedup, measured L2 traffic reduction, wall-power measurement or profitability guarantee follows from these results. These historical comparisons do not describe the new packaging; see the public candidate observations below.
 
 ## Public candidate hardware acceptance, 28 December 2026
 
@@ -38,3 +38,21 @@ A fresh source build was tested during isolated maintenance on the same Jetson O
 | Minimum available RAM | 1688 MiB |
 
 These are offline correctness and resource observations, not live performance or settlement measurements. The original production and watchdog services reported active after cleanup. The scope does not include comprehensive negative fault integration, release archive acceptance or live pool credit. Other storage and hardware combinations remain untested.
+
+## Public candidate negative checks and short real-pool screen, 28 December 2026
+
+The actual compiled validator passed null, wrong-length, canonical-boundary and noncanonical-word tests. A simulated output I/O fault was refused. An isolated real TLS 1.3 loopback test refused a wrong leaf pin before hello and completed a synthetic hello, job, submit and acknowledgement exchange with the correct pin.
+
+A supervised real-pool screen then used the same validated native GPU code. An initial service launch was refused due to virtual-environment directory permissions; these were corrected and the service-user import was verified before retrying.
+
+| Latest visible live sample | Result |
+|---|---:|
+| Evaluated work units | 560 |
+| Real accepted / rejected shares | 0 / 0 |
+| Gross FW/s | 3.0474 |
+| Useful FW/s | 2.9222 |
+| Module power sample | 22.259 W |
+| Chip temperature sample | 67.0 C |
+| Cancelled batches | 3 |
+
+The real pool supplied jobs and the controller evaluated them. The NVMe watchdog stopped the test after repeated SSD sensor readings around 82 C. The precise trigger sample was not recorded. The original miner and watchdog were restored. This is short connectivity and processing evidence only. Real share acceptance, independent credit verification and sustained operation remain open.

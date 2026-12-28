@@ -1,12 +1,38 @@
-# NovaNexus Miner · v0.1.0-alpha.1
+# NovaNexus Miner · v0.9.0
 
-**Offline-tested source preview. Public release and live use remain blocked.** This is an ARM64 SM87 CUDA worker and Python controller for Common Foundry ForgeMatrix V4. Historical measurements cover one Jetson Orin Nano 8 GB Super. The native build and isolated offline GPU comparison passed on that board. See [measurements and hardware evidence](RESULTS.md). Live pool acceptance and the remaining release gates are pending. No other hardware or software combination is claimed.
+**Optimized ARM64 CUDA source preview for Common Foundry ForgeMatrix V4.**
 
-The CTA worker evaluates eight nonces per batch. It keeps up to 4,480 MiB of weights resident and reads the balance from NVMe. The adaptive split depends on free memory. This alpha requires directly attached NVMe; SD-only and USB SSD operation are not validated or supported. Expect sustained reads, heat, power use and risks of instability or lost payouts. Never run alongside another miner.
+NovaNexus focuses on exact ForgeMatrix forward work on memory-constrained NVIDIA Jetson devices. One Jetson Orin Nano 8 GB Super has passed native compilation, offline GPU consensus checks and a short real-pool connectivity screen. This is the first public source-only development release, not a production-supported miner. No precompiled binaries or model weights are distributed.
 
-Original NovaNexus contributions are licensed under [MIT](LICENSE). See [third-party attribution](NOTICES.md) for separate rights and remaining checks.
+## What makes NovaNexus different?
 
-## Review offline
+- Native ARM64 and SM87 Tensor Core execution with eight nonces per batch.
+- Adaptive hybrid storage: up to 4480 MiB of resident weights and streamed remaining layers.
+- Packed weight and activation panels, folded GEMM residues, Fold24 arithmetic and cyclic CTA scheduling.
+- Five-stage CUTLASS pipeline, overlapping CPU preparation and validation, and job-aware cancellation.
+- Exact official vector checks, pinned TLS 1.3, explicit operator payout and fail-closed thermal and memory safeguards.
+
+## Measured results on one Jetson
+
+| Observation | Result |
+|---|---:|
+| Original historical baseline | approximately 1.53 gross FW/s |
+| Historical CTA deployment | 3.0925 gross / 2.9399 effective FW/s |
+| Public source short live screen | 3.0474 gross / 2.9222 useful FW/s |
+| Official offline vectors | 8/8 |
+| Independent reference comparison | 5 files, 64 MiB byte-identical |
+
+In the historical ten-minute comparison, CTA used approximately 6.47% less sampled module energy per useful work unit than XPanels. This is a short observation, not an independently established sustained speedup. See [measurements and limitations](RESULTS.md).
+
+## Requirements and limitations
+
+- NVIDIA Jetson Orin Nano 8 GB Super, JetPack 6 family, ARM64, CUDA 12.6 and CUTLASS 3.8.0. Other hardware and software configurations have not been validated.
+- Directly attached, adequately cooled NVMe supporting direct I/O; at least 7 GiB of free scratch space, plus space for the separate 6.44 GB verified model. SD-only and USB SSD operation are not validated or supported.
+- CPython 3.10, the pinned Python dependencies, systemd cgroup v2, working chip telemetry and an NVMe SMART watchdog.
+
+The real-pool screen received jobs and evaluated 560 work units, but stopped safely when the SSD watchdog triggered. No accepted real share, settlement or long-duration stability claim follows. Do not use this preview unattended or in production. Keep the approved thermal thresholds and never run alongside another miner.
+
+## Review and build
 
 From a clean source root, verify the SHA-256 of SHA256SUMS against an independently authenticated value. With CPython 3.10 and GNU tools, run
 
@@ -18,13 +44,15 @@ python3 -I -B tests/test_guards.py
 bash -n build.sh
 ```
 
-These CPU checks use no CUDA worker, native library, real pool or model. They reconstruct the exact patch, model B1/B4/B8 scheduling and arithmetic, check the official vector file and eight preimage layouts, and exercise failures with mocks. The default vector test uses a synthetic parameter and mocked hashing. Keep assertions enabled.
+These CPU checks use no CUDA worker, native library, real pool or model. They inspect exact arithmetic, tiling, output placement, official vector layouts and mocked guard failures. Keep assertions enabled.
 
-## Before any device use
+- [Model and protocol inputs](MODEL.md): authenticated source references, identity and model verification.
+- [Build and operating instructions](OPERATIONS.md): dependency pins, native build, private configuration, offline service and safeguards.
+- [Offline acceptance](ACCEPTANCE.md): supervised device validation and remaining fault tests.
+- [Release criteria](RELEASE.md): source review versus fully tested live and binary release.
 
-1. Resolve [rights and provenance](NOTICES.md), confirm the [verified V4 work parameter](MODEL.md) and use the [hash-locked dependencies](OPERATIONS.md). The upstream vectors and model checksums are included. No model bank is included.
-2. Follow [installation and safeguards](OPERATIONS.md) only after operator authorization. The example fails closed. Each user supplies a valid public payout, anonymous worker label, numeric pool address and independently authenticated TLS leaf pin. Never enter private keys.
-3. Pass [offline acceptance](ACCEPTANCE.md) on an isolated spare. The service template runs parity only. Live testing requires separate approval.
-4. Review the [single-device measurements](RESULTS.md) and [release checklist](RELEASE.md).
+The example configuration is deliberately fail-closed. Supply your own public payout and independently authenticated pool pin. Never enter private keys. The reviewed controller has no embedded developer-fee destination. This finding excludes dependencies, pool fees and settlement.
 
-In the reviewed source the only pool hello sends the configured payout. There is no embedded developer-fee destination or diversion schedule. This finding excludes dependencies, future binaries, pool fees and settlement.
+## License and attribution
+
+Original authorized NovaNexus contributions are offered under the [MIT license](LICENSE). See [third-party notices](NOTICES.md) for Common Foundry, FreeForgeMiner, NVIDIA CUTLASS and the separately licensed external dependencies. Contributions and independent reproducibility reports are welcome.
