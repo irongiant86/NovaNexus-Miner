@@ -14,8 +14,8 @@
 +#error "CMFD_CTA_CYCLIC requires XPanels and its Fold24 checks"
 +#endif
  using Clock=std::chrono::steady_clock;
- // Diagnose-watchdog: meldt alleen in welke fase de worker hangt. Geen retry,
- // geen verlenging: de timeout van de Python-kant blijft ongewijzigd afgaan.
+ // Diagnostic watchdog: reports only which phase the worker is stalled in. No retry,
+ // no extension: the Python-side timeout fires unchanged.
 @@ -596,9 +605,26 @@
   auto& smem=*reinterpret_cast<FoldMma::SharedStorage*>(storage);
   int tid=threadIdx.x,lane=tid&31;

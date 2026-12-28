@@ -16,7 +16,7 @@ python3 -I -B verify_headers.py "$CUTLASS_DIR/include"
 "$cuda/bin/nvcc" --version | grep -E 'V12\.6\.68([[:space:]]|$)'
 [[ $(/usr/bin/g++-11 -dumpfullversion) == 11.4.0 ]]
 [[ $(/usr/bin/gcc-11 -dumpfullversion) == 11.4.0 ]]
-[[ $(sha256sum candidate.cu) == "5c026da920a74535c9e96d835f20dff7e95eaa9152419125ceb1814bfa3f6b91  candidate.cu" ]]
+[[ $(sha256sum candidate.cu) == "bd00cbc452b445a665bd32df4ce8c4d17ddb2b574f95edebeabe64f6f51ea039  candidate.cu" ]]
 # A fresh directory prevents accidental replacement of an existing worker.
 mkdir -- build
 export TMPDIR="$PWD/build"

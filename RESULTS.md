@@ -56,3 +56,5 @@ A supervised real-pool screen then used the same validated native GPU code. An i
 | Cancelled batches | 3 |
 
 The real pool supplied jobs and the controller evaluated them. The NVMe watchdog stopped the test after repeated SSD sensor readings around 82 C. The precise trigger sample was not recorded. The original miner and watchdog were restored. This is short connectivity and processing evidence only. Real share acceptance, independent credit verification and sustained operation remain open.
+
+Post-release source maintenance translated CUDA comments into English and updated the exact source and patch checks. The recorded v0.9.0 hardware results refer to the unchanged release tag. No executable statements or compiler options were changed; no new native build or GPU result is claimed.

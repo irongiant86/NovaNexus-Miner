@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <atomic>
 #include <thread>
-// A/B-schakelaars ronde 1, zie FABLE-REPORT.md. Referentiegedrag: 0/0/1/5/72.
+// A/B switches round 1, see FABLE-REPORT.md. Reference behavior: 0/0/1/5/72.
 #ifndef CMFD_COPY_STREAM
 #define CMFD_COPY_STREAM 1
 #endif
@@ -118,8 +118,8 @@
 #error "CMFD_CTA_CYCLIC requires XPanels and its Fold24 checks"
 #endif
 using Clock=std::chrono::steady_clock;
-// Diagnose-watchdog: meldt alleen in welke fase de worker hangt. Geen retry,
-// geen verlenging: de timeout van de Python-kant blijft ongewijzigd afgaan.
+// Diagnostic watchdog: reports only which phase the worker is stalled in. No retry,
+// no extension: the Python-side timeout fires unchanged.
 enum{PH_QUIET,PH_SUBMIT,PH_NVME,PH_GPU,PH_HOST,PH_FILE};
 static const char* const ph_name[]={"","HOST_CUDA_SUBMIT","NVME_PREAD","GPU_WACHT","HOST_MEMCPY","RESULTAAT_IO"};
 static std::atomic<long long> wd_state{0};
@@ -1084,7 +1084,7 @@ int main(int argc,char** argv){
  B *stage[2],*dev[2];
  cudaEvent_t copied[2],used[2];
  cudaStream_t up=0;
- // Niet-blokkerend: geen impliciete synchronisatie met stream 0 (compute).
+ // Non-blocking: no implicit synchronization with stream 0 (compute).
  if(CMFD_COPY_STREAM)OK(cudaStreamCreateWithFlags(&up,cudaStreamNonBlocking));
  // copied[] gates stream 0 on the GPU. Only used[] has a host waiter.
  const unsigned used_flags=cudaEventDisableTiming | (CMFD_BLOCK_USED ? cudaEventBlockingSync : 0u);
@@ -1109,7 +1109,7 @@ int main(int argc,char** argv){
  std::vector<B*> resident(L,nullptr);
  int n=0;
  for(int l=0;l<L;l++){
-  // Gespiegeld patroon: laag 0 resident, zodat de GPU bij batchstart niet op de eerste pread wacht.
+  // Mirrored pattern: layer 0 resident, so the GPU does not wait for the first pread at batch start.
   int q=CMFD_FRONT_RESIDENT?L-1-l:l;
   if((q+1)*keep/L!=q*keep/L){
    resident[l]=cache[n/4]+(n%4)*S;n++;
@@ -1207,8 +1207,8 @@ int main(int argc,char** argv){
     phase(PH_NVME,l);auto t0=Clock::now();
     io(fd,buf,l,false);
     double ms=seconds(t0)*1e3;if(ms>slow_ms){slow_ms=ms;slow_layer=l;}
-    // Wacht tot de laag die dev[slot] het laatst las klaar is; daarna zijn
-    // stage[slot] en dev[slot] beide vrij. Houdt de host max. 2 reads vooruit.
+    // Wait until the last layer that read dev[slot] is finished; then both
+    // stage[slot] and dev[slot] are free. Keep the host at most 2 reads ahead.
     phase(PH_GPU,l);
     if(reads>=2){
 #if CMFD_PROFILE
@@ -1227,7 +1227,7 @@ int main(int argc,char** argv){
     phase(PH_HOST,l);
     memcpy(stage[slot],buf,S);
     p=dev[slot];
-    // Upload op eigen stream: overlapt met de GEMM's van eerdere lagen.
+    // Upload on a separate stream: overlaps GEMMs from previous layers.
     OK(cudaMemcpyAsync(p,stage[slot],S,cudaMemcpyHostToDevice,up));
     OK(cudaEventRecord(copied[slot],up));
     OK(cudaStreamWaitEvent(0,copied[slot],0));
